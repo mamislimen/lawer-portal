@@ -21,7 +21,15 @@ const nextConfig = {
   
   // Configure images
   images: {
-    domains: ['localhost'],
+    domains: [
+      'localhost',
+      'res.cloudinary.com', // Cloudinary
+      's3.amazonaws.com', // AWS S3
+      '*.s3.amazonaws.com', // S3 with region-specific domains
+    ],
+    formats: ['image/avif', 'image/webp'], // Modern image formats
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   
   // Server Actions are enabled by default in Next.js 14+

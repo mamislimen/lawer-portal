@@ -4,13 +4,23 @@ import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import type { Session } from "next-auth";
 import { format } from "date-fns";
+import dynamic from "next/dynamic";
 import { toast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Loader2, CalendarPlus, Calendar, Clock } from "lucide-react";
 import { ScheduleCallDialog } from "./components/ScheduleCallDialog";
-import VideoCallRoom from "@/components/video-call-room";
+
+// Lazy load VideoCallRoom component with loading fallback
+const VideoCallRoom = dynamic(() => import("@/components/video-call-room"), {
+  loading: () => (
+    <div className="flex justify-center items-center h-screen">
+      <Loader2 className="animate-spin h-10 w-10" />
+    </div>
+  ),
+  ssr: false, // Don't render on server (uses browser APIs)
+});
 
 
 interface User {
